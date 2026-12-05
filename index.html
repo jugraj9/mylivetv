@@ -191,6 +191,28 @@ async function getJSON(path) {
   return r.json();
 }
 
+// Our own extra channels (extras.json in this repo), added on top of the downloaded list.
+let extras = null;
+function getExtras() {
+  extras = extras || fetch('extras.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {})
+    .then(d => d.channels || {}).catch(() => ({}));
+  return extras;
+}
+function mergeExtras(feed, add) {
+  if (!add || !add.length) return feed;
+  const out = feed.slice(), byId = new Map(out.map(c => [c.id, c]));
+  for (const e of add) {
+    const base = byId.get(e.add || e.id);
+    if (base) {
+      // Same channel as one in the list: add the extra stream to it.
+      const have = new Set((base.s || []).map(x => x.u));
+      const s = (e.s || []).filter(x => !have.has(x.u));
+      if (s.length) byId.set(base.id, out[out.indexOf(base)] = {...base, s: [...(base.s || []), ...s], v: base.v === 1 || e.v === 1 ? 1 : base.v});
+    } else if (!e.add) { out.push(e); byId.set(e.id, e); }
+  }
+  return out;
+}
+
 async function loadMeta() {
   try {
     [countries, categories] = await Promise.all([getJSON('countries.json'), getJSON('categories.json')]);
@@ -213,8 +235,9 @@ async function loadCountry() {
   stop(); all = []; shown = []; guide = {}; list.innerHTML = '';
   setInfo((countries[cc]?.flag || '') + ' ' + (countries[cc]?.name || cc), 'Loading channels…', true);
   try {
-    const chs = await getJSON('c/' + cc + '.json');
+    const [feed, ex] = await Promise.all([getJSON('c/' + cc + '.json'), getExtras()]);
     if (g !== gen) return;
+    const chs = mergeExtras(feed, ex[cc]);
     all = chs.filter(c => c.id && c.s && c.s.length).map((c, i) => {
       const s = c.s.filter(x => x.u && !(httpsPage && x.u.startsWith('http:')));
       s.sort((a, b) => (b.k || 0) - (a.k || 0));
