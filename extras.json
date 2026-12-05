@@ -1,0 +1,2244 @@
+{
+ "_note": "Extra channels from iptv-org index.m3u and Free-TV playlist.m3u8 that are not in the antgash/nuvio-livetv feed. v=1: playlist loaded in a desktop browser from jugraj9.github.io on 2026-12-05; v=0: browser blocked it (may still play in Safari/iPhone).",
+ "channels": {
+  "in": [
+   {
+    "id": "Aastha.in@UK",
+    "n": "Aastha UK",
+    "l": "https://i.imgur.com/IqgrV92.png",
+    "s": [
+     {
+      "u": "https://aasthaott.akamaized.net/110923/smil:aasthauk.smil/playlist.m3u8",
+      "q": "576p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "religious"
+    ],
+    "la": [
+     "hin"
+    ]
+   },
+   {
+    "id": "B4UMusic.in@India",
+    "n": "B4U Music",
+    "l": "https://dtil.tmsimg.com/assets/s158141_ld_h15_aa.png?lock=720x540",
+    "s": [
+     {
+      "u": "https://amg01408-amg01408c5-amgplt0747.playout.now3.amagi.tv/b4um001/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "music"
+    ],
+    "la": [
+     "hin"
+    ]
+   },
+   {
+    "id": "GTCPunjabi.in@UK",
+    "n": "GTC Punjabi UK",
+    "l": "https://media.thegtcnetwork.com/uploads/gtc-pujabin-s.jpg",
+    "s": [
+     {
+      "u": "https://neotv.ottlive.co.in/gtcpunjabiuk/index.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "entertainment"
+    ],
+    "la": [
+     "pan"
+    ]
+   }
+  ],
+  "us": [
+   {
+    "id": "ABC.us@KITV",
+    "n": "ABC KITV",
+    "l": "https://i.imgur.com/pj0O5nu.png",
+    "s": [
+     {
+      "u": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/c4067ddc-0e67-4928-b7ec-624481f721a6.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KIVITV",
+    "n": "ABC KIVI-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c5-vizio-us-10929.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KMGHTV",
+    "n": "ABC KMGH-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://content.uplynk.com/channel/64ca339f04964a5e961c3207a7771bf1.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KRGVTV",
+    "n": "ABC KRGV-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://d3svnrf3rmq619.cloudfront.net/krgv-live/smil:krgv-live.smil/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KSTPTV",
+    "n": "ABC KSTP-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01942-amg01942c2-stirr-us-10173.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KTRKTV",
+    "n": "ABC KTRK-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c18-vizio-us-10901.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@KXXV",
+    "n": "ABC KXXV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c28-vizio-us-10893.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WBAYTV",
+    "n": "ABC WBAY-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c54-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c54-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WBRZTV",
+    "n": "ABC WBRZ-TV",
+    "l": "https://i.imgur.com/n057TgX.png",
+    "s": [
+     {
+      "u": "https://d2a6g6zgxepbwi.cloudfront.net/wbrz-edge/weather.stream_360p/playlist.m3u8",
+      "q": "480p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WCPOTV",
+    "n": "ABC WCPO-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/WCPO-TV_logo_2020.png/500px-WCPO-TV_logo_2020.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c29-vizio-us-10903.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WDIODT",
+    "n": "ABC WDIO-DT",
+    "l": "https://i.imgur.com/ZQ5uRhr.png",
+    "s": [
+     {
+      "u": "https://amg01942-amg01942c3-stirr-us-10196.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WEWSTV",
+    "n": "ABC WEWS-TV",
+    "l": "https://i.imgur.com/sUonBr6.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c1-vizio-us-10865.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WFTV",
+    "n": "ABC WFTV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg00327-coxmediagroup-wftvbreakingnews-vizious-bfgi2.amagi.tv/ts-eu-w1-n2/playlist/amg00327-coxmediagroup-wftvbreakingnews-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WMARTV",
+    "n": "ABC WMAR-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c22-vizio-us-10908.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WSBTV",
+    "n": "ABC WSB-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg00327-coxmediagroup-wsbbreaking-vizious-lg4u0.amagi.tv/playlist/amg00327-coxmediagroup-wsbbreaking-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WSOCTV",
+    "n": "ABC WSOC-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wsocbreaking-ono/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WTVQDT",
+    "n": "ABC WTVQ-DT",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/14d1fd2c-0548-4803-80ad-6657831a7981/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WTXLTV",
+    "n": "ABC WTXL-TV",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c38-vizio-us-10917.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WWAY",
+    "n": "ABC WWAY",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "ABC.us@WWSB",
+    "n": "ABC WWSB",
+    "l": "https://i.imgur.com/pvXZ8DX.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c30-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c30-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "BloombergTelevision.us",
+    "n": "Bloomberg",
+    "l": "https://i.imgur.com/VnCcH73.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/us.m3u8",
+      "o": "free-tv",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [],
+    "la": [],
+    "add": "BloombergTV.us"
+   },
+   {
+    "id": "BloombergTV.us@Asia",
+    "n": "Bloomberg TV Asia",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "BloombergTV.us@AsiaLiveEvent",
+    "n": "Bloomberg TV Asia Live Event",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "BloombergTV.us@Australia",
+    "n": "Bloomberg TV Australia",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/aus.m3u8",
+      "q": "270p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "BloombergTV.us@EMEALiveEvent",
+    "n": "Bloomberg TV EMEA Live Event",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/eu-event.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "BloombergTV.us@LiveEvent",
+    "n": "Bloomberg TV Live Event",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/us-event.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "BloombergTV.us@PoliticsLiveEvent",
+    "n": "Bloomberg TV Politics Live Event",
+    "l": "https://i.imgur.com/OuogLHx.png",
+    "s": [
+     {
+      "u": "https://bloomberg.com/media-manifest/streams/politics.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "business"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@KRTV",
+    "n": "CBS KRTV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/3/30/KRTV_3_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c36-vizio-us-10859.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@KTVQ",
+    "n": "CBS KTVQ",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/e/e0/KTVQ_Q2_logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c27-vizio-us-10895.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@KWTVDT",
+    "n": "CBS KWTV-DT",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/e48409e7-672d-42f2-b5e0-ebb6744b0425.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@KZTV",
+    "n": "CBS KZTV",
+    "l": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/KZTV_logo%2C_introduced_in_2021.svg/960px-KZTV_logo%2C_introduced_in_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "s": [
+     {
+      "u": "https://content.uplynk.com/channel/d1f868588ae5476dadaeff450170a183.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WANF",
+    "n": "CBS WANF",
+    "l": "https://i.imgur.com/1yYlLZg.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c28-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c28-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WCBITV",
+    "n": "CBS WCBI-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/5/50/WCBITVDT.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/4efc62fa-ad0b-445c-a839-4d1e7636988e/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WDBJ",
+    "n": "CBS WDBJ",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c40-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c40-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WDEFTV",
+    "n": "CBS WDEF-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/a54a6409-5e91-46f0-9fee-06904c1fd094/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WFSB",
+    "n": "CBS WFSB",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c55-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c55-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WHIOTV",
+    "n": "CBS WHIO-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-whiobreaking-ono/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WJAXTV",
+    "n": "CBS WJAX-TV",
+    "l": "https://i.imgur.com/TBjVU9L.png",
+    "s": [
+     {
+      "u": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wjaxbreaking-ono/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WKYTTV",
+    "n": "CBS WKYT-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c38-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c38-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WTKR",
+    "n": "CBS WTKR",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c24-vizio-us-10860.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WTVRTV",
+    "n": "CBS WTVR-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c39-vizio-us-10910.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "CBS.us@WVLTTV",
+    "n": "CBS WVLT-TV",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c37-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c37-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "FIFAPlus.uk@UnitedStates",
+    "n": "FIFA+ United States",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png",
+    "s": [
+     {
+      "u": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "Fox.us@KBSI",
+    "n": "Fox KBSI",
+    "l": "https://static.wikia.nocookie.net/tvstations/images/8/8e/KBSIO6.png",
+    "s": [
+     {
+      "u": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@KCPQ",
+    "n": "Fox KCPQ",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox13seattlekcpq-vizious-a31ok.amagi.tv/playlist/amg00488-foxdigital-fox13seattlekcpq-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@KDFW",
+    "n": "Fox KDFW",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox4dallaskdfw-vizious-g5zvc.amagi.tv/playlist/amg00488-foxdigital-fox4dallaskdfw-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@KMSPTV",
+    "n": "Fox KMSP-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-amg00488c8-vizio-us-904.playouts.now.amagi.tv/playlist/amg00488-foxdigitalfast-fox9minneapoliskmsp-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@KTBC",
+    "n": "Fox KTBC",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-ktbc-lgus/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@KTTV",
+    "n": "Fox KTTV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox11losangeleskttv-vizious-a7b8z.amagi.tv/playlist/amg00488-foxdigital-fox11losangeleskttv-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WAGATV",
+    "n": "Fox WAGA-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox5atlantawaga-vizious-3m41r.amagi.tv/playlist/amg00488-foxdigital-fox5atlantawaga-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WDRB",
+    "n": "Fox WDRB",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c33-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c33-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "FoxWeather.us",
+    "n": "Fox Weather",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fox_Weather_logo.svg/500px-Fox_Weather_logo.svg.png",
+    "s": [
+     {
+      "u": "https://247wlive.foxweather.com/stream/index.m3u8",
+      "o": "free-tv",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "weather"
+    ],
+    "la": [
+     "eng"
+    ],
+    "add": "FoxWeather.us"
+   },
+   {
+    "id": "FoxWeather.us@KTVU",
+    "n": "Fox Weather KTVU",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fox_Weather_logo.svg/960px-Fox_Weather_logo.svg.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox2sanfranciscoktvu-vizious-cshim.amagi.tv/playlist/amg00488-foxdigital-fox2sanfranciscoktvu-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "weather"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "FoxWeather.us@WOFL",
+    "n": "Fox Weather WOFL",
+    "l": "https://i.imgur.com/9zu00TZ.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox35orlandowofl-vizious-i7zzw.amagi.tv/playlist/amg00488-foxdigital-fox35orlandowofl-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "weather"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WFTXTV",
+    "n": "Fox WFTX-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://content.uplynk.com/channel/8975f81e6efd4e609873c3e8e25c7756.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WFXT",
+    "n": "Fox WFXT",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://pubads.g.doubleclick.net/ssai/event/1kItNgwtQUe54NjjBiiTGg/master.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WHBQTV",
+    "n": "Fox WHBQ-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-whbqbreaking-ono/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WHNS",
+    "n": "Fox WHNS",
+    "l": "https://i.imgur.com/Fa7mQav.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c31-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c31-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WITI",
+    "n": "Fox WITI",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-witi-lgus/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WJBK",
+    "n": "Fox WJBK",
+    "l": "https://i.imgur.com/EL9Bwtf.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox2detroitwjbk-vizious-v1gln.amagi.tv/playlist/amg00488-foxdigital-fox2detroitwjbk-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WNYW",
+    "n": "Fox WNYW",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WTTG",
+    "n": "Fox WTTG",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox5dcwttg-vizious-c0eh0.amagi.tv/playlist/amg00488-foxdigital-fox5dcwttg-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WTVT",
+    "n": "Fox WTVT",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox13tampabaywtvt-vizious-xr5q9.amagi.tv/playlist/amg00488-foxdigital-fox13tampabaywtvt-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WTXFTV",
+    "n": "Fox WTXF-TV",
+    "l": "https://i.imgur.com/fRjmk5r.png",
+    "s": [
+     {
+      "u": "https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WVUEDT",
+    "n": "Fox WVUE-DT",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c34-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c34-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WXIXTV",
+    "n": "Fox WXIX-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c56-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c56-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WXMI",
+    "n": "Fox WXMI",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c37-vizio-us-10912.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "Fox.us@WXXVTV",
+    "n": "Fox WXXV-TV",
+    "l": "https://imgx.fubo.tv/station_logos/fox_c.png",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "GlobalBuddhistNetwork.us@SD",
+    "n": "Global Buddhist Network",
+    "l": "https://i.imgur.com/fU0ZhKD.png",
+    "s": [
+     {
+      "u": "https://github.com/BellezaEmporium/IPTV_Exception/raw/master/channels/us/gbnus.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "religious"
+    ],
+    "la": []
+   },
+   {
+    "id": "NBC.us@KTVHDT",
+    "n": "NBC KTVH-DT",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c26-vizio-us-10902.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@KXASTV",
+    "n": "NBC KXAS-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://d368vp0qqzvkid.cloudfront.net/11603/88889706/hls/master.m3u8?ads.xumo_channelId=88889706a&ads.xumo_ifaType=&ads.xumo_providerId=3831&ads.xumo_providerName=NBCNDAL",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WBTSCD",
+    "n": "NBC WBTS-CD",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://d368vp0qqzvkid.cloudfront.net/11603/88889713/hls/master.m3u8?ads.xumo_channelId=88889713a&ads.xumo_ifaType=&ads.xumo_providerId=3820&ads.xumo_providerName=NBCNBOS",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WGBATV",
+    "n": "NBC WGBA-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c31-vizio-us-10906.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WHECTV",
+    "n": "NBC WHEC-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01942-amg01942c4-stirr-us-10190.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WJAR",
+    "n": "NBC WJAR",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://pubads.g.doubleclick.net/ssai/event/kpannrCBQ5KwdV3Hag3Wog/master.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WMAQTV",
+    "n": "NBC WMAQ-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://d368vp0qqzvkid.cloudfront.net/11603/88889704/hls/master.m3u8?ads.xumo_channelId=88889704a&ads.xumo_ifaType=&ads.xumo_providerId=3818&ads.xumo_providerName=NBCNCHI",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WMCTV",
+    "n": "NBC WMC-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c58-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c58-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WMGTTV",
+    "n": "NBC WMGT-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://townnews.g-mana.live/media/e6909128-cd42-4690-8340-4b8a49455666/main.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WNYT",
+    "n": "NBC WNYT",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01942-amg01942c5-stirr-us-10184.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WPTVTV",
+    "n": "NBC WPTV-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c2-vizio-us-10862.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WPXI",
+    "n": "NBC WPXI",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wpxibreaking-ono/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WSMVTV",
+    "n": "NBC WSMV-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg00312-amg00312c45-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c45-amgplt0022/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WTMJTV",
+    "n": "NBC WTMJ-TV",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://amg01438-amg01438c40-vizio-us-10892.playouts.now.amagi.tv/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WTVJ",
+    "n": "NBC WTVJ",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://nbculocallive.akamaized.net/hls/live/2037498/miami/stream1/master.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "NBC.us@WVIT",
+    "n": "NBC WVIT",
+    "l": "https://i.imgur.com/nxY84W5.png",
+    "s": [
+     {
+      "u": "https://d368vp0qqzvkid.cloudfront.net/11603/88889707/hls/master.m3u8?ads.xumo_channelId=88889707a&ads.xumo_ifaType=&ads.xumo_providerId=3832&ads.xumo_providerName=NBCNCT",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "general"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "Newsmax2.us@KPVMLD",
+    "n": "Newsmax 2 KPVM-LD",
+    "l": "https://i.imgur.com/iE1izWq.png",
+    "s": [
+     {
+      "u": "https://2-fss-2.streamhoster.com/pl_120/206858-4404556-1/playlist.m3u8",
+      "q": "484p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "news"
+    ],
+    "la": [
+     "eng"
+    ]
+   },
+   {
+    "id": "PBS.us@KETS",
+    "n": "PBS KETS",
+    "l": "https://i.imgur.com/8c8isLj.png",
+    "s": [
+     {
+      "u": "https://ketsdt.lls.pbs.org/out/v1/03c094dbd7874a4a8c3fe9fb10081bdb/index.m3u8",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "education"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "PBS.us@KHET",
+    "n": "PBS KHET",
+    "l": "https://i.imgur.com/8c8isLj.png",
+    "s": [
+     {
+      "u": "https://khetdt.lls.pbs.org/out/v1/7ec7903413294b72bb64f83963d8ea9b/index.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "education"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "PBS.us@KVIE",
+    "n": "PBS KVIE",
+    "l": "https://i.imgur.com/8c8isLj.png",
+    "s": [
+     {
+      "u": "https://kviedt2.lls.pbs.org/kviedt2-hls.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "education"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "PBS.us@WEDQ",
+    "n": "PBS WEDQ",
+    "l": "https://i.imgur.com/8c8isLj.png",
+    "s": [
+     {
+      "u": "https://wedqdt4.lls.pbs.org/wedqdt4-hls.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "education"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "PBS.us@WNJT",
+    "n": "PBS WNJT",
+    "l": "https://i.imgur.com/8c8isLj.png",
+    "s": [
+     {
+      "u": "https://wnjtdt.lls.pbs.org/out/v1/e62efd8d4f92403996425fc389df0ffd/index.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "education"
+    ],
+    "la": [
+     "eng",
+     "spa"
+    ]
+   },
+   {
+    "id": "RedBullTV.at@US",
+    "n": "Red Bull TV US",
+    "l": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png",
+    "s": [
+     {
+      "u": "https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports",
+     "outdoor"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "ScrippsNews.us@SD",
+    "n": "Scripps News",
+    "l": "https://i.imgur.com/W0Jvi5o.png",
+    "s": [
+     {
+      "u": "https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "news"
+    ],
+    "la": [
+     "eng"
+    ],
+    "add": "ScrippsNews.us"
+   },
+   {
+    "id": "ThePetCollective.us@US",
+    "n": "The Pet Collective",
+    "l": "https://i.imgur.com/yH7n2dF.png",
+    "s": [
+     {
+      "u": "https://the-pet-collective-international-dk.samsung.wurl.tv/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "family"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "por",
+     "spa"
+    ],
+    "add": "ThePetCollective.us"
+   }
+  ],
+  "uk": [
+   {
+    "id": "FIFAPlus.uk@Italy",
+    "n": "FIFA+ Italy",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png",
+    "s": [
+     {
+      "u": "https://5d95f7d7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X0ZJRkFQbHVzSXRhbGlhbl9ITFM/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "FIFAPlus.uk@Portuguese",
+    "n": "FIFA+ Portuguese",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png",
+    "s": [
+     {
+      "u": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "FIFAPlus.uk@Spain",
+    "n": "FIFA+ Spain",
+    "l": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png",
+    "s": [
+     {
+      "u": "https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "RedBullTV.at@UK",
+    "n": "Red Bull TV UK",
+    "l": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png",
+    "s": [
+     {
+      "u": "https://1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-932-WORBUKENFAST-WHALETVPLUS/932/whaletvplus/hls/master/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 1
+     }
+    ],
+    "v": 1,
+    "c": [
+     "sports",
+     "outdoor"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "por",
+     "spa"
+    ]
+   },
+   {
+    "id": "WorldPokerTour.us@UK",
+    "n": "World Poker Tour UK",
+    "l": "https://i.imgur.com/98kLMjj.png",
+    "s": [
+     {
+      "u": "https://amg00477-samsungelectron-worldpokertour-samsunguk-81igb.amagi.tv/playlist/amg00477-samsungelectron-worldpokertour-samsunguk/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "fra",
+     "ita",
+     "spa"
+    ]
+   }
+  ],
+  "at": [
+   {
+    "id": "RedBullTV.at@EUMENA",
+    "n": "Red Bull TV",
+    "l": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png",
+    "s": [
+     {
+      "u": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+      "q": "1080p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports",
+     "outdoor"
+    ],
+    "la": [
+     "deu",
+     "eng",
+     "por",
+     "spa"
+    ]
+   }
+  ],
+  "it": [
+   {
+    "id": "freetv.sport2u",
+    "n": "Sport2U",
+    "l": "https://i.imgur.com/WW0lNk1.png",
+    "s": [
+     {
+      "u": "https://stream9.xdevel.com/video0s976916-1685/stream/playlist_dvr.m3u8",
+      "o": "free-tv",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": []
+   },
+   {
+    "id": "Sportitalia24.it@SD",
+    "n": "Sportitalia 24",
+    "l": "https://i.imgur.com/RSwnoLn.png",
+    "s": [
+     {
+      "u": "https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:silive24.smil/playlist.m3u8",
+      "q": "720p",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": []
+   },
+   {
+    "id": "freetv.sportoutdoortv",
+    "n": "SportOutdoor.tv",
+    "l": "https://i.imgur.com/fwOuEBl.png",
+    "s": [
+     {
+      "u": "https://gto2000-sportoutdoortv-1-it.samsung.wurl.tv/playlist.m3u8",
+      "o": "free-tv",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": []
+   },
+   {
+    "id": "freetv.unbeatensportsplutotv",
+    "n": "Unbeaten Sports – Pluto TV",
+    "l": "https://i.imgur.com/UAiv612.png",
+    "s": [
+     {
+      "u": "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/64c3b106dac71b00080a26d2/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel",
+      "o": "free-tv",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": []
+   }
+  ],
+  "fr": [
+   {
+    "id": "TraceSportStars.fr@SD",
+    "n": "Trace Sport Stars SD",
+    "l": "https://i.imgur.com/FabFP5A.png",
+    "s": [
+     {
+      "u": "https://channels.trace.plus/Traceprod/TRACE_SPORT_STARS_sd/index.m3u8",
+      "o": "iptv-org",
+      "k": 0
+     }
+    ],
+    "v": 0,
+    "c": [
+     "sports"
+    ],
+    "la": [
+     "eng",
+     "fra",
+     "rus"
+    ]
+   }
+  ]
+ }
+}
