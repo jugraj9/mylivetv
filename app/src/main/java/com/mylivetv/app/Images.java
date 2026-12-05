@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.util.LruCache;
 import android.widget.ImageView;
 
@@ -49,7 +50,7 @@ final class Images {
             c = (HttpURLConnection) new URL(url).openConnection();
             c.setConnectTimeout(10000);
             c.setReadTimeout(15000);
-            if (c.getResponseCode() != 200) return null;
+            if (c.getResponseCode() != 200) { Log.w("Images", "HTTP " + c.getResponseCode() + " " + url); return null; }
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (InputStream in = c.getInputStream()) {
                 byte[] buf = new byte[16384];
@@ -67,8 +68,11 @@ final class Images {
             while (o.outHeight / (sample * 2) >= targetPx && o.outWidth / (sample * 2) >= targetPx) sample *= 2;
             o = new BitmapFactory.Options();
             o.inSampleSize = sample;
-            return BitmapFactory.decodeByteArray(data, 0, data.length, o);
+            Bitmap b = BitmapFactory.decodeByteArray(data, 0, data.length, o);
+            if (b == null) Log.w("Images", "cannot decode " + data.length + " bytes " + url);
+            return b;
         } catch (Exception | OutOfMemoryError e) {
+            Log.w("Images", url + ": " + e);
             return null;
         } finally {
             if (c != null) c.disconnect();

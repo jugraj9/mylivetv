@@ -421,6 +421,7 @@ public final class MainActivity extends Activity {
 
     private String countryLabel() {
         String[] c = countries.get(country);
+        if (c == null && "us".equals(country)) return "United States";
         return c == null ? country.toUpperCase(Locale.ROOT) : (c[1].isEmpty() ? c[0] : c[1] + "  " + c[0]);
     }
 
@@ -449,7 +450,8 @@ public final class MainActivity extends Activity {
 
     private static String label(Map<String, String> m, String k) {
         String v = m.get(k);
-        return v == null ? k : v;
+        if (v != null) return v;
+        return k.isEmpty() ? k : Character.toUpperCase(k.charAt(0)) + k.substring(1);
     }
 
     private void choose(String title, List<String> labels, int checked, java.util.function.IntConsumer onPick) {
