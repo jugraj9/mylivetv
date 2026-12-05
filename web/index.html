@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Live TV">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>My Live TV</title>
+<style>
+:root{--bg:#0a0b0e;--cell:#17191d;--cell-on:#2c2f36;--ink:#fff;--dim:#9a9da3;--red:#ff4d5e;--blue:#8fd3ff;--col:230px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{display:flex;flex-direction:column;height:100%;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;flex:none;min-height:44px}
+.live{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.12em;white-space:nowrap}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;align-items:center}
+.pills::-webkit-scrollbar{display:none}
+.pill{position:relative;flex:none}
+.pill select{appearance:none;-webkit-appearance:none;background:#22252a;color:var(--ink);border:0;border-radius:18px;height:36px;padding:0 30px 0 14px;font:inherit;font-size:15px;cursor:pointer;max-width:min(40vw,190px);text-overflow:ellipsis}
+.pill::after{content:"▾";position:absolute;right:12px;top:8px;pointer-events:none;color:var(--dim)}
+.pill select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.count{color:var(--dim);font-size:14px;white-space:nowrap;flex:none}
+.clock{font-weight:700;font-size:20px;flex:none;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:4fr 6fr;gap:20px;margin-top:10px;flex:none;height:min(42vh,46vw)}
+.info{padding-top:6px;overflow:hidden}
+.sub{color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.15;margin:6px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.time,.next{color:var(--dim);font-size:15px;margin:4px 0}
+.bar{height:4px;width:180px;background:#22252a;border-radius:2px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:40%;background:var(--blue);animation:slide 1.2s infinite ease-in-out}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.player{position:relative;background:#000;border-radius:12px;overflow:hidden}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--dim);pointer-events:none}
+.spin{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border:3px solid #ffffff33;border-top-color:var(--blue);border-radius:50%;animation:rot .8s linear infinite;display:none}
+.loading .spin{display:block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.chip{position:absolute;right:12px;top:12px;background:#000a;border:1px solid #fff4;color:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:14px;display:none}
+.muted .chip{display:block}
+.osd{position:absolute;left:0;right:0;bottom:0;padding:60px 28px max(24px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c);opacity:0;transition:opacity .25s;pointer-events:none}
+.osd.show{opacity:1}
+.osd .t{font-size:26px;font-weight:700;margin:2px 0}
+.close{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:22px;border:0;background:#000a;color:#fff;font-size:22px;display:none;cursor:pointer}
+.head{position:relative;height:30px;margin-top:10px;flex:none;margin-left:calc(var(--col) + 10px);color:var(--dim);font-size:14px}
+.head span{position:absolute;bottom:10px;padding-left:6px;border-left:1px solid #3a3d44;line-height:1;white-space:nowrap}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--red);pointer-events:none}
+.head .now{top:auto;height:8px;bottom:0}
+.head .now::before{content:"";position:absolute;left:-4px;top:-8px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.list{flex:1;overflow-y:auto;padding-bottom:max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.row{display:grid;grid-template-columns:var(--col) 1fr;gap:10px;height:46px;margin-bottom:6px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 52px}
+.cell{display:flex;align-items:center;gap:8px;background:var(--cell);border-radius:10px;padding:0 10px 0 12px}
+.num{color:var(--dim);font-size:14px;min-width:28px;font-variant-numeric:tabular-nums}
+.logo{width:40px;height:26px;object-fit:contain;flex:none}
+.name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8dadd}
+.progs{position:relative}
+.blk{position:absolute;top:0;bottom:0;background:var(--cell);border-radius:10px;padding:0 14px;display:flex;align-items:center;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.row.on .cell{background:var(--cell-on)}.row.on .name{color:#fff}
+.row.on .blk{background:#24272d;color:#fff}.row.on .blk.cur{background:var(--blue);color:#0a0b0e}.row.on .blk.cur b{font-weight:700}
+.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+.cur2{display:none}
+.empty{color:var(--dim);padding:24px 0}
+/* Phone, portrait: video on top, then info, then a simple channel list. */
+@media (max-width:760px) and (orientation:portrait){
+  .app{padding-left:0;padding-right:0}
+  .top{padding:0 16px;flex-wrap:wrap;row-gap:6px}
+  .pills{order:3;flex-basis:100%}
+  .count{display:none}
+  .stage{display:flex;flex-direction:column;height:auto;gap:10px}
+  .player{order:-1;border-radius:0;aspect-ratio:16/9}
+  .info{padding:0 16px}
+  .title{font-size:20px;margin:2px 0 4px}
+  .head{display:none}
+  .list{padding-left:16px;padding-right:16px}
+  .row{grid-template-columns:1fr;height:60px}
+  .progs{display:none}
+  .cur2{display:block;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row.on .cur2{color:var(--blue)}
+  .nm{display:flex;flex-direction:column;overflow:hidden}
+}
+@media (max-height:500px) and (orientation:landscape){:root{--col:190px}.stage{height:46vh}.app{padding-top:8px}}
+/* Full screen ("theater"): only the video, swipe up/down to change channel. */
+body.theater .top,body.theater .info,body.theater .head,body.theater .list{display:none}
+body.theater .app{padding:0}
+body.theater .stage{position:fixed;inset:0;height:auto;margin:0;display:block;z-index:5}
+body.theater .player{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+body.theater .close{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <span class="live">● LIVE TV</span>
+    <div class="pills">
+      <label class="pill"><select id="fCountry" aria-label="Country"></select></label>
+      <label class="pill"><select id="fCategory" aria-label="Category"></select></label>
+      <label class="pill"><select id="fLanguage" aria-label="Language"></select></label>
+      <label class="pill"><select id="fWorking" aria-label="Show"><option value="1">✓ Working</option><option value="0">All channels</option></select></label>
+    </div>
+    <span class="count" id="count"></span>
+    <span class="clock" id="clock"></span>
+  </div>
+  <div class="stage">
+    <div class="info">
+      <div class="sub" id="iSub">My Live TV</div>
+      <div class="title" id="iTitle">Loading channels…</div>
+      <div class="bar" id="iBar"><i></i></div>
+      <div class="time" id="iTime"></div>
+      <div class="next" id="iNext"></div>
+    </div>
+    <div class="player" id="player">
+      <video id="video" playsinline webkit-playsinline preload="none"></video>
+      <div class="spin"></div>
+      <div class="msg" id="pMsg"></div>
+      <button class="chip" id="unmute" type="button">Tap for sound</button>
+      <div class="osd" id="osd"><div class="sub" id="oSub"></div><div class="t" id="oTitle"></div><div class="sub" id="oHint"></div></div>
+      <button class="close" id="close" type="button" aria-label="Back to guide">✕</button>
+    </div>
+  </div>
+  <div class="head" id="head"></div>
+  <div class="list" id="list" role="listbox" aria-label="Channels"></div>
+</div>
+<script>
+{
+const BASE = 'https://raw.githubusercontent.com/antgash/nuvio-livetv/data/';
+const HALF = 30 * 60e3, WIN = 6 * HALF;
+const $ = id => document.getElementById(id);
+const video = $('video'), list = $('list'), player = $('player');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm = t => new Date(t).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', hour12: false});
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('mltv.' + k); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mltv.' + k, v); } catch (e) {} }
+};
+const langName = code => { try { return new Intl.DisplayNames(['en'], {type: 'language'}).of(code) || code; } catch (e) { return code.toUpperCase(); } };
+const winStart = () => Math.floor(Date.now() / HALF) * HALF;
+
+let country = store.get('country', 'us'), category = store.get('category', 'news'),
+    language = store.get('language', 'eng'), working = store.get('working', '1') === '1';
+let countries = {}, categories = {}, all = [], shown = [], guide = {}, active = -1, playing = null, streamIdx = 0, hls = null, timer = 0, osdTimer = 0, gen = 0;
+const httpsPage = location.protocol === 'https:';
+// iPhone, iPad and Safari play HLS themselves, and best. Other browsers get hls.js.
+const UA = navigator.userAgent;
+const APPLE = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  || (/Safari\//.test(UA) && !/Chrome|Chromium|Edg|OPR|Android/.test(UA));
+
+function setInfo(sub, title, loading) {
+  $('iSub').textContent = sub; $('iTitle').textContent = title;
+  $('iBar').style.display = loading ? '' : 'none'; $('iTime').textContent = ''; $('iNext').textContent = '';
+}
+const progAt = (c, t) => (guide[c.id] || []).find(p => p.s <= t && t < p.e);
+const progAfter = (c, t) => (guide[c.id] || []).find(p => p.s > t);
+function showInfo(c) {
+  if (!c) return;
+  const t = Date.now(), now = progAt(c, t), next = progAfter(c, t);
+  $('iBar').style.display = 'none';
+  $('iSub').textContent = c.num + '  ·  ' + c.n;
+  $('iTitle').textContent = now?.t || c.n;
+  $('iTime').textContent = now ? hhmm(now.s) + ' – ' + hhmm(now.e) : 'No listing for this time';
+  $('iNext').textContent = next?.t ? 'Next  ' + hhmm(next.s) + '  ' + next.t : '';
+}
+
+async function getJSON(path) {
+  const r = await fetch(BASE + path, {cache: 'default'});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function loadMeta() {
+  try {
+    [countries, categories] = await Promise.all([getJSON('countries.json'), getJSON('categories.json')]);
+    const codes = Object.keys(countries).filter(k => countries[k].channels > 0)
+      .sort((a, b) => countries[a].name.localeCompare(countries[b].name));
+    if (!countries[country]) country = codes.includes('us') ? 'us' : codes[0];
+    $('fCountry').innerHTML = codes.map(k => `<option value="${esc(k)}">${esc(countries[k].flag)} ${esc(countries[k].name)}</option>`).join('');
+    $('fCountry').value = country;
+    loadCountry();
+  } catch (e) { loadError(); }
+}
+
+function loadError() {
+  setInfo('Can’t load channels', navigator.onLine ? 'The channel list didn’t download. Tap here to try again.' : 'No internet connection. Tap here to try again.', false);
+  $('iTitle').onclick = () => { $('iTitle').onclick = null; setInfo('My Live TV', 'Loading channels…', true); Object.keys(countries).length ? loadCountry() : loadMeta(); };
+}
+
+async function loadCountry() {
+  const g = ++gen, cc = country;
+  stop(); all = []; shown = []; guide = {}; list.innerHTML = '';
+  setInfo((countries[cc]?.flag || '') + ' ' + (countries[cc]?.name || cc), 'Loading channels…', true);
+  try {
+    const chs = await getJSON('c/' + cc + '.json');
+    if (g !== gen) return;
+    all = chs.filter(c => c.id && c.s && c.s.length).map((c, i) => {
+      const s = c.s.filter(x => x.u && !(httpsPage && x.u.startsWith('http:')));
+      s.sort((a, b) => (b.k || 0) - (a.k || 0));
+      return {id: c.id, n: c.n || '', l: c.l, num: i + 1, w: c.v === 1, g: c.g === 1, c: c.c || [], la: c.la || [], s};
+    });
+    fillFilters();
+    apply(store.get('last', null));
+    loadGuide(cc, g);
+  } catch (e) { if (g === gen) loadError(); }
+}
+
+async function loadGuide(cc, g) {
+  try {
+    const data = await getJSON('now/' + cc + '.json');
+    if (g !== gen) return;
+    const from = winStart(), to = from + WIN + 3 * 3600e3, out = {};
+    for (const [id, ps] of Object.entries(data.p || {})) {
+      const keep = ps.filter(p => p.e * 1000 > from && p.s * 1000 < to).map(p => ({s: p.s * 1000, e: p.e * 1000, t: p.t}));
+      if (keep.length) out[id] = keep.sort((a, b) => a.s - b.s);
+    }
+    guide = out;
+    render(); showInfo(shown[active]); updateCount();
+  } catch (e) {}
+}
+
+function fillFilters() {
+  const cats = {}, langs = {};
+  for (const c of all) { c.c.forEach(k => cats[k] = (cats[k] || 0) + 1); c.la.forEach(k => langs[k] = (langs[k] || 0) + 1); }
+  if (category !== 'all' && !cats[category]) category = 'all';
+  if (language !== 'all' && !langs[language]) language = 'all';
+  $('fCategory').innerHTML = '<option value="all">All categories</option>' + Object.keys(categories).filter(k => cats[k])
+    .map(k => `<option value="${esc(k)}">${esc(categories[k])} (${cats[k]})</option>`).join('');
+  $('fLanguage').innerHTML = '<option value="all">All languages</option>' + Object.keys(langs).sort((a, b) => langs[b] - langs[a])
+    .map(k => `<option value="${esc(k)}">${esc(langName(k))}</option>`).join('');
+  $('fCategory').value = category; $('fLanguage').value = language; $('fWorking').value = working ? '1' : '0';
+}
+
+function apply(keepId) {
+  shown = all.filter(c => (!working || c.w) && (category === 'all' || c.c.includes(category)) && (language === 'all' || c.la.includes(language)));
+  active = Math.max(0, shown.findIndex(c => c.id === keepId));
+  render(); updateCount();
+  if (!shown.length) { stop(); setInfo(countries[country]?.name || country, 'No channels match these filters. Change a filter above.', false); return; }
+  showInfo(shown[active]);
+  list.children[active]?.scrollIntoView({block: 'nearest'});
+  play(shown[active], false);
+}
+
+function updateCount() {
+  $('count').textContent = shown.length + ' channels · ' + shown.filter(c => guide[c.id]).length + ' with guide';
+}
+
+function blocks(c, on) {
+  const ws = winStart(), we = ws + WIN, t = Date.now();
+  const ps = (guide[c.id] || []).filter(p => p.e > ws && p.s < we);
+  if (!ps.length) return `<div class="blk${on ? ' cur' : ''}" style="left:0;right:0"><b>${esc(c.n)}</b></div>`;
+  return ps.map(p => {
+    const l = Math.max(0, (p.s - ws) / WIN * 100), r = Math.min(100, (p.e - ws) / WIN * 100);
+    return `<div class="blk${p.s <= t && t < p.e ? ' cur' : ''}" style="left:${l}%;width:calc(${r - l}% - 4px)"><b>${esc(p.t)}</b></div>`;
+  }).join('');
+}
+
+function render() {
+  const ws = winStart(), nowPct = (Date.now() - ws) / WIN * 100;
+  $('head').innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<span style="left:${i / 6 * 100}%">${hhmm(ws + i * HALF)}</span>`).join('') + `<div class="now" style="left:${nowPct}%"></div>`;
+  list.innerHTML = shown.map((c, i) => {
+    const now = progAt(c, Date.now());
+    return `<div class="row${i === active ? ' on' : ''}" data-i="${i}" tabindex="${i === active ? 0 : -1}" role="option">
+      <div class="cell"><span class="num">${c.num}</span>${c.l ? `<img class="logo" loading="lazy" alt="" src="${esc(c.l)}" onerror="this.style.visibility='hidden'">` : '<span class="logo"></span>'}
+      <span class="nm"><span class="name">${esc(c.n)}</span><span class="cur2">${esc(now?.t ? hhmm(now.s) + '  ' + now.t : '')}</span></span></div>
+      <div class="progs">${blocks(c, i === active)}<div class="now" style="left:${nowPct}%"></div></div></div>`;
+  }).join('') || '';
+}
+
+function setActive(i, focus) {
+  if (i < 0 || i >= shown.length) return;
+  const old = list.children[active];
+  if (old) { old.classList.remove('on'); old.tabIndex = -1; old.querySelector('.progs').innerHTML = blocks(shown[active], false) + old.querySelector('.progs .now').outerHTML; }
+  active = i;
+  const row = list.children[i];
+  row.classList.add('on'); row.tabIndex = 0;
+  const now = row.querySelector('.progs .now').outerHTML;
+  row.querySelector('.progs').innerHTML = blocks(shown[i], true) + now;
+  row.scrollIntoView({block: 'nearest'});
+  if (focus) row.focus({preventScroll: true});
+  showInfo(shown[i]);
+}
+
+/* ---- Playback ---- */
+function stop() {
+  clearTimeout(timer); playing = null;
+  if (hls) { hls.destroy(); hls = null; }
+  video.removeAttribute('src'); video.load();
+  player.classList.remove('loading', 'muted'); $('pMsg').textContent = '';
+}
+
+function play(c, gesture) {
+  if (!c) return;
+  playing = c; streamIdx = 0; store.set('last', c.id);
+  start(gesture);
+  if (document.body.classList.contains('theater')) osd();
+}
+
+let hlsLib = null;
+function loadHls() {
+  if (hlsLib) return hlsLib;
+  hlsLib = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';
+    s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s);
+  });
+  return hlsLib;
+}
+
+async function start(gesture) {
+  clearTimeout(timer);
+  const c = playing; if (!c) return;
+  if (hls) { hls.destroy(); hls = null; }
+  if (streamIdx >= c.s.length) {
+    video.removeAttribute('src'); video.load();
+    player.classList.remove('loading');
+    $('pMsg').textContent = c.n + ' isn’t working here right now. Try another channel.';
+    return;
+  }
+  const url = c.s[streamIdx].u;
+  $('pMsg').textContent = ''; player.classList.add('loading');
+  timer = setTimeout(failed, 15000);
+  if (APPLE || !/\.m3u8|jmp2\.uk\/(plu|rok|stv)/.test(url)) {
+    video.src = url;
+  } else {
+    try {
+      const Hls = await loadHls();
+      if (c !== playing) return;
+      if (!Hls.isSupported()) { video.src = url; }
+      else {
+        hls = new Hls({maxBufferLength: 20});
+        hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) failed(); });
+        hls.loadSource(url); hls.attachMedia(video);
+      }
+    } catch (e) { video.src = url; }
+  }
+  try { video.muted = false; await video.play(); player.classList.remove('muted'); }
+  catch (e) {
+    if (e.name === 'NotAllowedError') { video.muted = true; player.classList.add('muted'); video.play().catch(() => {}); }
+  }
+}
+function failed() { if (!playing) return; streamIdx++; start(); }
+video.addEventListener('playing', () => { clearTimeout(timer); player.classList.remove('loading'); });
+video.addEventListener('waiting', () => player.classList.add('loading'));
+video.addEventListener('error', () => { if (video.getAttribute('src')) failed(); });
+video.addEventListener('ended', () => start());
+$('unmute').addEventListener('click', e => { e.stopPropagation(); video.muted = false; player.classList.remove('muted'); video.play().catch(() => {}); });
+
+/* ---- Full screen, swipes, keys ---- */
+function theater(on) {
+  document.body.classList.toggle('theater', on);
+  if (on) { osd(); try { history.pushState({t: 1}, ''); } catch (e) {} }
+  else { $('osd').classList.remove('show'); list.children[active]?.scrollIntoView({block: 'nearest'}); }
+}
+function osd() {
+  if (!playing) return;
+  const now = progAt(playing, Date.now());
+  $('oSub').textContent = playing.num + '  ·  ' + playing.n;
+  $('oTitle').textContent = now?.t || playing.n;
+  $('oHint').textContent = (now ? hhmm(now.s) + ' – ' + hhmm(now.e) + '     ' : '') + (matchMedia('(hover: none)').matches ? 'Swipe up/down to change channel' : '▲ ▼ change channel     Esc guide');
+  $('osd').classList.add('show');
+  clearTimeout(osdTimer); osdTimer = setTimeout(() => $('osd').classList.remove('show'), 4000);
+}
+function step(d) {
+  if (!shown.length) return;
+  let i = shown.indexOf(playing); i = ((i < 0 ? 0 : i + d) % shown.length + shown.length) % shown.length;
+  setActive(i); play(shown[i], true);
+}
+window.addEventListener('popstate', () => { if (document.body.classList.contains('theater')) theater(false); });
+$('close').addEventListener('click', e => { e.stopPropagation(); history.back(); });
+
+let ty = null, tx = null, moved = false;
+player.addEventListener('touchstart', e => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; moved = false; }, {passive: true});
+player.addEventListener('touchend', e => {
+  if (ty == null) return;
+  const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx; ty = null;
+  if (document.body.classList.contains('theater') && Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) { moved = true; step(dy < 0 ? 1 : -1); }
+});
+player.addEventListener('click', () => {
+  if (moved) { moved = false; return; }
+  if (!document.body.classList.contains('theater')) { if (playing) theater(true); }
+  else if ($('osd').classList.contains('show')) $('osd').classList.remove('show'); else osd();
+});
+
+list.addEventListener('click', e => {
+  const row = e.target.closest('.row'); if (!row) return;
+  const i = +row.dataset.i;
+  if (shown[i] === playing && i === active) { theater(true); return; }
+  setActive(i); play(shown[i], true);
+});
+
+let previewT = 0;
+document.addEventListener('keydown', e => {
+  const inTheater = document.body.classList.contains('theater');
+  if (inTheater) {
+    if (e.key === 'ArrowUp' || e.key === 'ChannelUp') { step(-1); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ChannelDown') { step(1); e.preventDefault(); }
+    else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'GoBack') { history.back(); e.preventDefault(); }
+    else if (e.key === 'Enter' || e.key === ' ') { osd(); e.preventDefault(); }
+    return;
+  }
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const i = active + (e.key === 'ArrowUp' ? -1 : 1);
+    if (i < 0) { $('fCountry').focus(); e.preventDefault(); return; }
+    if (i >= shown.length) return;
+    setActive(i, true); e.preventDefault();
+    clearTimeout(previewT); previewT = setTimeout(() => { if (shown[active] !== playing) play(shown[active], true); }, 700);
+  } else if (e.key === 'Enter' && shown[active]) {
+    if (shown[active] === playing) theater(true); else play(shown[active], true);
+    e.preventDefault();
+  }
+});
+
+/* ---- Filters ---- */
+$('fCountry').addEventListener('change', e => { country = e.target.value; store.set('country', country); store.set('last', ''); loadCountry(); });
+$('fCategory').addEventListener('change', e => { category = e.target.value; store.set('category', category); apply(playing?.id); });
+$('fLanguage').addEventListener('change', e => { language = e.target.value; store.set('language', language); apply(playing?.id); });
+$('fWorking').addEventListener('change', e => { working = e.target.value === '1'; store.set('working', working ? '1' : '0'); apply(playing?.id); });
+
+/* ---- Clock and guide refresh ---- */
+let lastWin = winStart(), guideAt = Date.now();
+function tick() {
+  $('clock').textContent = hhmm(Date.now());
+  if (winStart() !== lastWin) { lastWin = winStart(); render(); }
+  else { const pct = (Date.now() - winStart()) / WIN * 100 + '%'; document.querySelectorAll('.now').forEach(n => n.style.left = pct); }
+  showInfo(shown[active]);
+  if (Date.now() - guideAt > 30 * 60e3 && all.length) { guideAt = Date.now(); loadGuide(country, gen); }
+}
+tick(); setInterval(tick, 30000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else if (playing) start(); });
+
+loadMeta();
+}
+</script>
+</body>
+</html>
