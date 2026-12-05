@@ -86,12 +86,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,
   .nm{display:flex;flex-direction:column;overflow:hidden}
 }
 @media (max-height:500px) and (orientation:landscape){:root{--col:190px}.stage{height:46vh}.app{padding-top:8px}}
-/* Full screen ("theater"): only the video, swipe up/down to change channel. */
+/* Full screen ("theater"): only the video, swipe up/down or ▲ ▼ to change channel. */
 body.theater .top,body.theater .info,body.theater .head,body.theater .list{display:none}
 body.theater .app{padding:0}
 body.theater .stage{position:fixed;inset:0;height:auto;margin:0;display:block;z-index:5}
 body.theater .player{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
 body.theater .close{display:block}
+/* Full-screen controls: shown with the OSD, hidden after 4 s. */
+.ctl{display:none;opacity:0;transition:opacity .25s;pointer-events:none}
+body.theater .ctl{display:flex}
+.ctl.show{opacity:1;pointer-events:auto}
+.ctl button{width:48px;height:48px;border-radius:24px;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.ctl-top{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));gap:10px;align-items:center}
+.ctl-side{position:absolute;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);flex-direction:column;gap:14px}
+.vol{width:110px;accent-color:var(--blue)}
+.player:fullscreen{width:100%;height:100%;border-radius:0}
 </style>
 </head>
 <body>
@@ -122,6 +131,15 @@ body.theater .close{display:block}
       <button class="chip" id="unmute" type="button">Tap for sound</button>
       <div class="osd" id="osd"><div class="sub" id="oSub"></div><div class="t" id="oTitle"></div><div class="sub" id="oHint"></div></div>
       <button class="close" id="close" type="button" aria-label="Back to guide">✕</button>
+      <div class="ctl ctl-top" id="ctlTop">
+        <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <button id="mute" type="button" aria-label="Mute">🔊</button>
+        <button id="fs" type="button" aria-label="Full screen">⛶</button>
+      </div>
+      <div class="ctl ctl-side" id="ctlSide">
+        <button id="chUp" type="button" aria-label="Previous channel">▲</button>
+        <button id="chDown" type="button" aria-label="Next channel">▼</button>
+      </div>
     </div>
   </div>
   <div class="head" id="head"></div>
@@ -352,17 +370,47 @@ $('unmute').addEventListener('click', e => { e.stopPropagation(); video.muted = 
 /* ---- Full screen, swipes, keys ---- */
 function theater(on) {
   document.body.classList.toggle('theater', on);
-  if (on) { osd(); try { history.pushState({t: 1}, ''); } catch (e) {} }
-  else { $('osd').classList.remove('show'); list.children[active]?.scrollIntoView({block: 'nearest'}); }
+  if (on) { osd(); try { history.pushState({t: 1}, ''); } catch (e) {} goFull(); }
+  else {
+    hideUi();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    list.children[active]?.scrollIntoView({block: 'nearest'});
+  }
 }
+/* True full screen. Android/desktop: the player element, turned sideways on phones.
+   iPhone allows only its own video player, which has its own volume and Done buttons. */
+const canElFull = !!(player.requestFullscreen && document.fullscreenEnabled);
+function goFull() {
+  if (canElFull) {
+    if (document.fullscreenElement) return;
+    player.requestFullscreen({navigationUI: 'hide'})
+      .then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
+  } else if (video.webkitEnterFullscreen) {
+    try { video.webkitEnterFullscreen(); } catch (e) {}
+  }
+}
+video.addEventListener('webkitendfullscreen', () => { if (playing) video.play().catch(() => {}); osd(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) try { screen.orientation?.unlock?.(); } catch (e) {} });
+function hideUi() { ['osd', 'ctlTop', 'ctlSide'].forEach(id => $(id).classList.remove('show')); }
+function syncVol() { $('mute').textContent = video.muted || video.volume === 0 ? '🔇' : '🔊'; $('vol').value = video.muted ? 0 : video.volume; }
+// iOS ignores video.volume (hardware buttons only), so the slider is hidden there.
+if (APPLE) $('vol').style.display = 'none';
+video.addEventListener('volumechange', syncVol);
+function ctl(id, fn) { $(id).addEventListener('click', e => { e.stopPropagation(); fn(); osd(); }); }
+ctl('mute', () => { video.muted = !video.muted; if (!video.muted) { player.classList.remove('muted'); if (video.volume === 0) video.volume = 1; } });
+ctl('fs', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else goFull(); });
+ctl('chUp', () => step(-1));
+ctl('chDown', () => step(1));
+$('vol').addEventListener('input', e => { e.stopPropagation(); video.volume = +e.target.value; video.muted = video.volume === 0; osd(); });
+['click', 'touchstart', 'touchend'].forEach(t => ['ctlTop', 'ctlSide'].forEach(id => $(id).addEventListener(t, e => e.stopPropagation(), {passive: true})));
 function osd() {
   if (!playing) return;
   const now = progAt(playing, Date.now());
   $('oSub').textContent = playing.num + '  ·  ' + playing.n;
   $('oTitle').textContent = now?.t || playing.n;
   $('oHint').textContent = (now ? hhmm(now.s) + ' – ' + hhmm(now.e) + '     ' : '') + (matchMedia('(hover: none)').matches ? 'Swipe up/down to change channel' : '▲ ▼ change channel     Esc guide');
-  $('osd').classList.add('show');
-  clearTimeout(osdTimer); osdTimer = setTimeout(() => $('osd').classList.remove('show'), 4000);
+  ['osd', 'ctlTop', 'ctlSide'].forEach(id => $(id).classList.add('show')); syncVol();
+  clearTimeout(osdTimer); osdTimer = setTimeout(hideUi, 4000);
 }
 function step(d) {
   if (!shown.length) return;
@@ -382,7 +430,7 @@ player.addEventListener('touchend', e => {
 player.addEventListener('click', () => {
   if (moved) { moved = false; return; }
   if (!document.body.classList.contains('theater')) { if (playing) theater(true); }
-  else if ($('osd').classList.contains('show')) $('osd').classList.remove('show'); else osd();
+  else if ($('osd').classList.contains('show')) hideUi(); else osd();
 });
 
 list.addEventListener('click', e => {
