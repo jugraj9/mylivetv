@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF0A0B0E</color>
+    <color name="text">#FFFFFFFF</color>
+    <color name="text_dim">#FF9A9DA3</color>
+    <color name="live_red">#FFFF4D5E</color>
+    <color name="cell">#FF17191D</color>
+    <color name="cell_active">#FF2C2F36</color>
+</resources>
